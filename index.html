@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vault 26 Intro</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0e0e0e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s ease;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+}
+
+.chest {
+  width: 140px;
+  height: 100px;
+  background: #8b5a2b;
+  border-radius: 6px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.5s ease;
+}
+
+.lid {
+  width: 140px;
+  height: 40px;
+  background: #a06b35;
+  border-radius: 6px 6px 0 0;
+  position: absolute;
+  top: -40px;
+  left: 0;
+  transform-origin: bottom;
+  transition: transform 0.6s ease;
+}
+
+.words {
+  position: absolute;
+  width: 100%;
+  top: -120px;
+  opacity: 0;
+  color: #B11226;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.words span {
+  display: block;
+  margin: 6px 0;
+  animation: floatUp 1.5s ease forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(-20px); opacity: 1; }
+}
+
+.vault-text {
+  position: absolute;
+  opacity: 0;
+}
+
+svg {
+  width: 400px;
+}
+
+text {
+  fill: none;
+  stroke: #B11226;
+  stroke-width: 3;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+.draw {
+  animation: draw 3s ease forwards;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.skip {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="chest" onclick="startAnimation()">
+    <div class="lid"></div>
+  </div>
+
+  <div class="words">
+    <span>PREMIUM</span>
+    <span>QUALITY</span>
+    <span>100%</span>
+    <span>SUPER</span>
+  </div>
+
+  <div class="vault-text">
+    <svg viewBox="0 0 600 200">
+      <text x="100" y="120" font-size="80">VAULT 26</text>
+    </svg>
+  </div>
+</div>
+
+<div class="skip" onclick="skipIntro()">Skip Intro</div>
+
+<script>
+function startAnimation() {
+  const lid = document.querySelector('.lid');
+  const words = document.querySelector('.words');
+  const vaultText = document.querySelector('.vault-text');
+  const textElement = document.querySelector('text');
+
+  // Open lid
+  lid.style.transform = "rotateX(120deg)";
+
+  // Show words
+  setTimeout(() => {
+    words.style.opacity = "1";
+  }, 500);
+
+  // Close chest and boom white
+  setTimeout(() => {
+    lid.style.transform = "rotateX(0deg)";
+    words.style.opacity = "0";
+    document.body.style.background = "#FFFFFF";
+  }, 2500);
+
+  // Draw VAULT 26
+  setTimeout(() => {
+    vaultText.style.opacity = "1";
+    textElement.classList.add("draw");
+  }, 2800);
+}
+
+function skipIntro() {
+  document.body.style.background = "#FFFFFF";
+  document.querySelector('.container').innerHTML = "<h1 style='color:#B11226'>VAULT 26</h1>";
+}
+</script>
+
+</body>
+</html>
